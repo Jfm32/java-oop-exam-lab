@@ -1,0 +1,81 @@
+name: OOP exam lab
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: "01 Encapsulation and static (S1)"
+        id: step01-encapsulation
+        if: ${{ !cancelled() }}
+        run: java Run.java 1
+
+      - name: "02 Inheritance and polymorphism (S2)"
+        id: step02-inheritance
+        if: ${{ !cancelled() }}
+        run: java Run.java 2
+
+      - name: "03 equals, hashCode, final (S2)"
+        id: step03-equals
+        if: ${{ !cancelled() }}
+        run: java Run.java 3
+
+      - name: "04 Enum and varargs (S2)"
+        id: step04-enum-varargs
+        if: ${{ !cancelled() }}
+        run: java Run.java 4
+
+      - name: "05 Interfaces and ordering (S3)"
+        id: step05-interfaces
+        if: ${{ !cancelled() }}
+        run: java Run.java 5
+
+      - name: "06 Iterator and Iterable (S3)"
+        id: step06-iterator
+        if: ${{ !cancelled() }}
+        run: java Run.java 6
+
+      - name: "07 Exceptions (S3)"
+        id: step07-exceptions
+        if: ${{ !cancelled() }}
+        run: java Run.java 7
+
+      - name: "08 Composite and clone (S3)"
+        id: step08-composite
+        if: ${{ !cancelled() }}
+        run: java Run.java 8
+
+      - name: "09 Generics and PECS (S4)"
+        id: step09-generics
+        if: ${{ !cancelled() }}
+        run: java Run.java 9
+
+      - name: "10 Mock exam - collections (S1-S4)"
+        id: step10-mock-exam
+        if: ${{ !cancelled() }}
+        run: java Run.java 10
+
+      - name: Scoreboard
+        if: ${{ !cancelled() }}
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          {
+            echo "## Scoreboard"
+            echo "$STEPS" | jq -r 'to_entries[] | "- " + (if .value.outcome == "success" then "✅ " else "❌ " end) + .key'
+            echo
+            echo "**$(echo "$STEPS" | jq '[.[] | select(.outcome == "success")] | length') / 10 passed**"
+          } >> "$GITHUB_STEP_SUMMARY"
