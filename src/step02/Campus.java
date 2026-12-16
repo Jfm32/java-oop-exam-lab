@@ -1,4 +1,4 @@
-class Teacher {
+class Campus {
 
   public static String[] describeAll(Person[] people) {
     String result[] = new String[people.length]; 
