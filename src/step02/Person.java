@@ -1,5 +1,3 @@
-package step02;
-
 abstract class Person {
   private final String name;
 

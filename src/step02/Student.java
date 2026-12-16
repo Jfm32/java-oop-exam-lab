@@ -1,6 +1,3 @@
-package step02;
-
-
 class Student extends Person {
   private String major;
 
